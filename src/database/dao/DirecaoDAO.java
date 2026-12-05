@@ -37,7 +37,7 @@ public class DirecaoDAO {
     private PreparedStatement pstUpdate;
     private PreparedStatement pstDelete;
 
-    private DirecaoDAO(Connection conn) throws SQLException {
+    public DirecaoDAO(Connection conn) throws SQLException {
         this.conn = conn;
         this.pstSelectByProcessoHabilitado = conn.prepareStatement(SQL_SELECT_BY_PROCESSO_HABILITADO);
         this.pstSelectAll = conn.prepareStatement(SQL_SELECT_ALL);
