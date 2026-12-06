@@ -1,6 +1,7 @@
 package view;
 
 import database.dao.DirecaoDAO;
+import database.dao.ReplicacaoProcessoDAO;
 import database.model.TB_REPLICACAO_DIRECAO;
 import database.model.TB_REPLICACAO_PROCESSO;
 
@@ -8,6 +9,7 @@ import javax.swing.*;
 import java.awt.*;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 public class TelaReplicacaoDirecaoView extends JFrame {
     private enum ModoTela { NENHUM, INSERT, UPDATE }
@@ -15,9 +17,10 @@ public class TelaReplicacaoDirecaoView extends JFrame {
 
     private final Connection conn;
     private final DirecaoDAO dao;
+    private final ReplicacaoProcessoDAO daoProcesso;
 
     private JTextField txfId;
-    private JComboBox<TB_REPLICACAO_DIRECAO> cbProcesso;
+    private JComboBox<TB_REPLICACAO_PROCESSO> cbProcesso;
 
     private JTextField txfOrigem;
     private JTextField txfDestino;
@@ -36,6 +39,7 @@ public class TelaReplicacaoDirecaoView extends JFrame {
 
         this.conn = conn;
         this.dao = new DirecaoDAO(conn);
+        this.daoProcesso = new ReplicacaoProcessoDAO(conn);
 
         setTitle("Cadastro de Tabelas");
         setSize(760, 470);
@@ -142,6 +146,13 @@ public class TelaReplicacaoDirecaoView extends JFrame {
         panel.add(chkHabilitado);
 
         setContentPane(panel);
+
+        // Carrega combo de processos
+        cbProcesso.removeAllItems();
+        ArrayList<TB_REPLICACAO_PROCESSO> processos = daoProcesso.selectAll();
+        for (TB_REPLICACAO_PROCESSO p : processos) {
+            cbProcesso.addItem(p);
+        }
 
         txfId.setEnabled(false);
         cbProcesso.setEnabled(false);
@@ -349,7 +360,7 @@ public class TelaReplicacaoDirecaoView extends JFrame {
                 // seleciona processo no combo pelo id
                 long pid = sel.getProcesso_id();
                 for (int i = 0; i < cbProcesso.getItemCount(); i++) {
-                    TB_REPLICACAO_DIRECAO item = cbProcesso.getItemAt(i);
+                    TB_REPLICACAO_PROCESSO item = cbProcesso.getItemAt(i);
                     if (item != null && item.getId() == pid) {
                         cbProcesso.setSelectedIndex(i);
                         break;
