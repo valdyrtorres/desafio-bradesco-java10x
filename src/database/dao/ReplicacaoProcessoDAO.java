@@ -14,7 +14,7 @@ public class ReplicacaoProcessoDAO {
     private static final String SQL_SELECT_BY_ID = "SELECT * FROM TB_REPLICACAO_PROCESSO WHERE ID = ?";
 
     private static final String SQL_INSERT =
-            "INSERT INTO TB_REPLICACAO (PROCESSO, DESCRICAO, HABILITADO) VALUES (?, ?, ?)";
+            "INSERT INTO TB_REPLICACAO_PROCESSO (PROCESSO, DESCRICAO, HABILITADO) VALUES (?, ?, ?)";
 
     private static final String SQL_UPDATE =
             "UPDATE TB_REPLICACAO_PROCESSO SET PROCESSO = ?, DESCRICAO = ?, HABILITADO = ? WHERE ID = ?";
@@ -64,11 +64,11 @@ public class ReplicacaoProcessoDAO {
     }
 
     public void update(TB_REPLICACAO_PROCESSO processo) throws SQLException {
-        pstInsert.setString(1, processo.getProcesso());
-        pstInsert.setString(2, processo.getDescricao());
-        pstInsert.setBoolean(3, processo.isHabilitado());
-        pstInsert.setLong(4, processo.getId());
-        pstInsert.executeUpdate();
+        pstUpdate.setString(1, processo.getProcesso());
+        pstUpdate.setString(2, processo.getDescricao());
+        pstUpdate.setBoolean(3, processo.isHabilitado());
+        pstUpdate.setLong(4, processo.getId());
+        pstUpdate.executeUpdate();
     }
 
     public void delete(long id) throws SQLException {

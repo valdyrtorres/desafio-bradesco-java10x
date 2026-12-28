@@ -6,227 +6,221 @@ import database.model.TB_REPLICACAO_DIRECAO;
 import database.model.TB_REPLICACAO_PROCESSO;
 
 import javax.swing.*;
-import java.awt.*;
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.ArrayList;
 
 public class TelaReplicacaoDirecaoView extends JFrame {
+
     private enum ModoTela { NENHUM, INSERT, UPDATE }
-    private TelaReplicacaoDirecaoView.ModoTela modoTela = TelaReplicacaoDirecaoView.ModoTela.NENHUM;
+    private ModoTela modo = ModoTela.NENHUM;
 
     private final Connection conn;
-    private final DirecaoDAO dao;
+    private final DirecaoDAO daoDirecao;
     private final ReplicacaoProcessoDAO daoProcesso;
 
-    private JTextField txfId;
+    private JTextField txtId;
     private JComboBox<TB_REPLICACAO_PROCESSO> cbProcesso;
 
-    private JTextField txfOrigem;
-    private JTextField txfDestino;
-    private JTextField txfUsuarioOrigem;
-    private JTextField txfUsuarioDestino;
-    private JTextField txfSenhaOrigem;
-    private JTextField txfSenhaDestino;
+    private JTextField txtDirecaoOrigem;
+    private JTextField txtUsuarioOrigem;
+    private JPasswordField txtSenhaOrigem;
+
+    private JTextField txtDirecaoDestino;
+    private JTextField txtUsuarioDestino;
+    private JPasswordField txtSenhaDestino;
+
     private JCheckBox chkHabilitado;
 
-    private JButton btnSalvar;
-    private JButton btnAdicionar;
     private JButton btnBuscar;
+    private JButton btnAdicionar;
+    private JButton btnSalvar;
     private JButton btnExcluir;
 
-    public TelaReplicacaoDirecaoView(Connection conn) throws SQLException {
+    public TelaReplicacaoDirecaoView(Connection conn) throws Exception {
 
         this.conn = conn;
-        this.dao = new DirecaoDAO(conn);
+        this.daoDirecao = new DirecaoDAO(conn);
         this.daoProcesso = new ReplicacaoProcessoDAO(conn);
 
-        setTitle("Cadastro de Tabelas");
-        setSize(760, 470);
+        setTitle("TB_REPLICACAO_DIRECAO");
+        setSize(760, 460);
         setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
         setLocationRelativeTo(null);
-        setResizable(false);
-        setLayout(null);
 
         JPanel panel = new JPanel();
         panel.setLayout(null);
         add(panel);
 
+        // BOTÕES
         btnBuscar = new JButton("BUSCAR");
-        btnAdicionar = new JButton("ADICIONAR");
-        btnSalvar = new JButton("SALVAR");
-        btnExcluir = new JButton("EXCLUIR");
-
-        btnBuscar.setBounds(10, 10, 130, 30);
-        btnAdicionar.setBounds(150, 10, 130, 30);
-        btnSalvar.setBounds(290, 10, 130, 30);
-        btnExcluir.setBounds(430, 10, 130, 30);
-
+        btnBuscar.setBounds(10, 10, 170, 30);
         panel.add(btnBuscar);
+
+        btnAdicionar = new JButton("ADICIONAR");
+        btnAdicionar.setBounds(190, 10, 170, 30);
         panel.add(btnAdicionar);
+
+        btnSalvar = new JButton("SALVAR");
+        btnSalvar.setBounds(370, 10, 170, 30);
         panel.add(btnSalvar);
+
+        btnExcluir = new JButton("EXCLUIR");
+        btnExcluir.setBounds(550, 10, 170, 30);
         panel.add(btnExcluir);
 
+        // ID
         JLabel lblId = new JLabel("ID:");
         lblId.setBounds(10, 70, 140, 25);
         panel.add(lblId);
 
-        txfId = new JTextField();
-        txfId.setBounds(160, 70, 220, 25);
-        panel.add(txfId);
+        txtId = new JTextField();
+        txtId.setBounds(160, 70, 220, 25);
+        panel.add(txtId);
 
-        JLabel lblProcesso = new JLabel("Processo:");
+        // PROCESSO (COMBO)
+        JLabel lblProcesso = new JLabel("PROCESSO:");
         lblProcesso.setBounds(10, 105, 140, 25);
         panel.add(lblProcesso);
 
         cbProcesso = new JComboBox<>();
-        cbProcesso.setBounds(160, 105, 520, 25);
+        cbProcesso.setBounds(160, 105, 320, 25);
         panel.add(cbProcesso);
 
-        JLabel lblOrigem = new JLabel("Origem:");
-        lblOrigem.setBounds(10, 150, 200, 25);
-        lblOrigem.setFont(lblOrigem.getFont().deriveFont(Font.BOLD));
-        panel.add(lblOrigem);
+        // HABILITADO
+        JLabel lblHabilitado = new JLabel("HABILITADO:");
+        lblHabilitado.setBounds(500, 105, 120, 25);
+        panel.add(lblHabilitado);
+
+        chkHabilitado = new JCheckBox("Sim");
+        chkHabilitado.setBounds(620, 105, 80, 25);
+        panel.add(chkHabilitado);
+
+        // ORIGEM
+        JLabel lblOrigemTitulo = new JLabel("ORIGEM");
+        lblOrigemTitulo.setBounds(10, 150, 200, 25);
+        lblOrigemTitulo.setFont(lblOrigemTitulo.getFont().deriveFont(java.awt.Font.BOLD));
+        panel.add(lblOrigemTitulo);
 
         JLabel lblDirecaoOrigem = new JLabel("DIRECAO_ORIGEM:");
         lblDirecaoOrigem.setBounds(10, 185, 140, 25);
         panel.add(lblDirecaoOrigem);
 
-        txfOrigem = new JTextField();
-        txfOrigem.setBounds(160, 185, 560, 25);
-        panel.add(txfOrigem);
+        txtDirecaoOrigem = new JTextField();
+        txtDirecaoOrigem.setBounds(160, 185, 560, 25);
+        panel.add(txtDirecaoOrigem);
 
         JLabel lblUsuarioOrigem = new JLabel("USUARIO_ORIGEM:");
         lblUsuarioOrigem.setBounds(10, 220, 140, 25);
         panel.add(lblUsuarioOrigem);
 
-        txfUsuarioOrigem = new JTextField();
-        txfUsuarioOrigem.setBounds(160, 220, 560, 25);
-        panel.add(txfUsuarioOrigem);
+        txtUsuarioOrigem = new JTextField();
+        txtUsuarioOrigem.setBounds(160, 220, 560, 25);
+        panel.add(txtUsuarioOrigem);
 
         JLabel lblSenhaOrigem = new JLabel("SENHA_ORIGEM:");
         lblSenhaOrigem.setBounds(10, 255, 140, 25);
         panel.add(lblSenhaOrigem);
 
-        txfSenhaOrigem = new JTextField();
-        txfSenhaOrigem.setBounds(160, 255, 560, 25);
-        panel.add(txfSenhaOrigem);
+        txtSenhaOrigem = new JPasswordField();
+        txtSenhaOrigem.setBounds(160, 255, 560, 25);
+        panel.add(txtSenhaOrigem);
 
-        JLabel lblDestino = new JLabel("Destino:");
-        lblDestino.setBounds(10, 300, 200, 25);
-        lblDestino.setFont(lblDestino.getFont().deriveFont(Font.BOLD));
-        panel.add(lblDestino);
+        // DESTINO
+        JLabel lblDestinoTitulo = new JLabel("DESTINO");
+        lblDestinoTitulo.setBounds(10, 300, 200, 25);
+        lblDestinoTitulo.setFont(lblDestinoTitulo.getFont().deriveFont(java.awt.Font.BOLD));
+        panel.add(lblDestinoTitulo);
 
         JLabel lblDirecaoDestino = new JLabel("DIRECAO_DESTINO:");
         lblDirecaoDestino.setBounds(10, 335, 140, 25);
         panel.add(lblDirecaoDestino);
 
-        txfDestino = new JTextField();
-        txfDestino.setBounds(160, 335, 560, 25);
-        panel.add(txfDestino);
+        txtDirecaoDestino = new JTextField();
+        txtDirecaoDestino.setBounds(160, 335, 560, 25);
+        panel.add(txtDirecaoDestino);
 
         JLabel lblUsuarioDestino = new JLabel("USUARIO_DESTINO:");
         lblUsuarioDestino.setBounds(10, 370, 140, 25);
         panel.add(lblUsuarioDestino);
 
-        txfUsuarioDestino = new JTextField();
-        txfUsuarioDestino.setBounds(160, 370, 280, 25);
-        panel.add(txfUsuarioDestino);
+        txtUsuarioDestino = new JTextField();
+        txtUsuarioDestino.setBounds(160, 370, 280, 25);
+        panel.add(txtUsuarioDestino);
 
         JLabel lblSenhaDestino = new JLabel("SENHA_DESTINO:");
-        lblSenhaDestino.setBounds(450, 370, 280, 25);
+        lblSenhaDestino.setBounds(450, 370, 120, 25);
         panel.add(lblSenhaDestino);
 
-        txfSenhaDestino = new JTextField();
-        txfSenhaDestino.setBounds(570, 370, 150, 25);
-        panel.add(txfSenhaDestino);
+        txtSenhaDestino = new JPasswordField();
+        txtSenhaDestino.setBounds(570, 370, 150, 25);
+        panel.add(txtSenhaDestino);
 
-        chkHabilitado = new JCheckBox("Habilitado");
-        chkHabilitado.setBounds(10, 405, 140, 25);
-        panel.add(chkHabilitado);
-
-        setContentPane(panel);
-
-        // Carrega combo de processos
+        // CARREGA COMBO PROCESSOS
         cbProcesso.removeAllItems();
         ArrayList<TB_REPLICACAO_PROCESSO> processos = daoProcesso.selectAll();
         for (TB_REPLICACAO_PROCESSO p : processos) {
             cbProcesso.addItem(p);
         }
 
-        txfId.setEnabled(false);
+        // ESTADO INICIAL
+        txtId.setEnabled(false); // BIGSERIAL
         cbProcesso.setEnabled(false);
-        chkHabilitado.setSelected(true);
-        txfOrigem.setEnabled(false);
-        txfUsuarioOrigem.setEnabled(false);
-        txfSenhaOrigem.setEnabled(false);
-        txfDestino.setEnabled(false);
-        txfUsuarioDestino.setEnabled(false);
-        txfSenhaDestino.setEnabled(false);
+        chkHabilitado.setEnabled(false);
+
+        txtDirecaoOrigem.setEnabled(false);
+        txtUsuarioOrigem.setEnabled(false);
+        txtSenhaOrigem.setEnabled(false);
+
+        txtDirecaoDestino.setEnabled(false);
+        txtUsuarioDestino.setEnabled(false);
+        txtSenhaDestino.setEnabled(false);
+
         btnSalvar.setEnabled(false);
         btnExcluir.setEnabled(false);
 
-        // Adicionar
-        btnAdicionar.addActionListener(e -> {
-            modoTela = ModoTela.INSERT;
+        // =========================
+        // AÇÕES
+        // =========================
 
-            txfId.setText("");
+        btnAdicionar.addActionListener(e -> {
+            modo = ModoTela.INSERT;
+
+            txtId.setText("");
             if (cbProcesso.getItemCount() > 0) cbProcesso.setSelectedIndex(0);
 
             chkHabilitado.setSelected(true);
 
-            txfOrigem.setText("");
-            txfUsuarioOrigem.setText("");
-            txfSenhaOrigem.setText("");
+            txtDirecaoOrigem.setText("");
+            txtUsuarioOrigem.setText("");
+            txtSenhaOrigem.setText("");
 
-            txfDestino.setText("");
-            txfUsuarioDestino.setText("");
-            txfSenhaDestino.setText("");
+            txtDirecaoDestino.setText("");
+            txtUsuarioDestino.setText("");
+            txtSenhaDestino.setText("");
 
             cbProcesso.setEnabled(true);
             chkHabilitado.setEnabled(true);
 
-            txfOrigem.setEnabled(true);
-            txfUsuarioOrigem.setEnabled(true);
-            txfSenhaOrigem.setEnabled(true);
+            txtDirecaoOrigem.setEnabled(true);
+            txtUsuarioOrigem.setEnabled(true);
+            txtSenhaOrigem.setEnabled(true);
 
-            txfDestino.setEnabled(true);
-            txfUsuarioDestino.setEnabled(true);
-            txfSenhaDestino.setEnabled(true);
+            txtDirecaoDestino.setEnabled(true);
+            txtUsuarioDestino.setEnabled(true);
+            txtSenhaDestino.setEnabled(true);
 
             btnSalvar.setEnabled(true);
             btnExcluir.setEnabled(false);
         });
 
-        // Salvar
         btnSalvar.addActionListener(e -> {
             try {
                 if (cbProcesso.getSelectedItem() == null) {
                     JOptionPane.showMessageDialog(this, "Selecione um PROCESSO.");
                     return;
                 }
-                if (txfOrigem.getText().trim().isEmpty() || txfDestino.getText().trim().isEmpty()) {
+                if (txtDirecaoOrigem.getText().trim().isEmpty() || txtDirecaoDestino.getText().trim().isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Informe DIRECAO_ORIGEM e DIRECAO_DESTINO.");
-                    return;
-                }
-
-                if (txfSenhaOrigem.getText().trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Informe a SENHA DE ORIGEM.");
-                    return;
-                }
-
-                if (txfSenhaDestino.getText().trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Informe a SENHA DE DESTINO.");
-                    return;
-                }
-
-                if (txfUsuarioOrigem.getText().trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Informe o USUARIO DE ORIGEM.");
-                    return;
-                }
-
-                if (txfUsuarioDestino.getText().trim().isEmpty()) {
-                    JOptionPane.showMessageDialog(this, "Informe o USUARIO DE DESTINO.");
                     return;
                 }
 
@@ -236,24 +230,24 @@ public class TelaReplicacaoDirecaoView extends JFrame {
                 d.setProcesso_id(pSel.getId());
                 d.setHabilitado(chkHabilitado.isSelected());
 
-                d.setDirecao_origem(txfOrigem.getText().trim());
-                d.setUsuario_origem(txfUsuarioOrigem.getText().trim());
-                d.setSenha_origem(new String(txfSenhaOrigem.getText()));
+                d.setDirecao_origem(txtDirecaoOrigem.getText().trim());
+                d.setUsuario_origem(txtUsuarioOrigem.getText().trim());
+                d.setSenha_origem(new String(txtSenhaOrigem.getPassword()));
 
-                d.setDirecao_destino(txfDestino.getText().trim());
-                d.setUsuario_destino(txfUsuarioDestino.getText().trim());
-                d.setSenha_destino(new String(txfSenhaDestino.getText()));
+                d.setDirecao_destino(txtDirecaoDestino.getText().trim());
+                d.setUsuario_destino(txtUsuarioDestino.getText().trim());
+                d.setSenha_destino(new String(txtSenhaDestino.getPassword()));
 
-                if (modoTela == ModoTela.INSERT) {
-                    dao.insert(d);
-                    JOptionPane.showMessageDialog(this, "Direcao cadastrada com sucesso.");
-                } else if (modoTela == ModoTela.UPDATE) {
-                    if (txfId.getText().trim().isEmpty()) {
+                if (modo == ModoTela.INSERT) {
+                    daoDirecao.insert(d);
+                    JOptionPane.showMessageDialog(this, "Inserido com sucesso.");
+                } else if (modo == ModoTela.UPDATE) {
+                    if (txtId.getText().trim().isEmpty()) {
                         JOptionPane.showMessageDialog(this, "ID não carregado para update.");
                         return;
                     }
-                    d.setId(Long.parseLong(txfId.getText().trim()));
-                    dao.update(d);
+                    d.setId(Long.parseLong(txtId.getText().trim()));
+                    daoDirecao.update(d);
                     JOptionPane.showMessageDialog(this, "Atualizado com sucesso.");
                 } else {
                     JOptionPane.showMessageDialog(this, "Clique em ADICIONAR ou BUSCAR antes de salvar.");
@@ -261,21 +255,20 @@ public class TelaReplicacaoDirecaoView extends JFrame {
                 }
 
                 // trava após salvar
-                modoTela = ModoTela.NENHUM;
-                txfId.setEnabled(false);
+                modo = ModoTela.NENHUM;
+
                 cbProcesso.setEnabled(false);
                 chkHabilitado.setEnabled(false);
 
-                txfOrigem.setEnabled(false);
-                txfUsuarioOrigem.setEnabled(false);
-                txfSenhaOrigem.setEnabled(false);
+                txtDirecaoOrigem.setEnabled(false);
+                txtUsuarioOrigem.setEnabled(false);
+                txtSenhaOrigem.setEnabled(false);
 
-                txfDestino.setEnabled(false);
-                txfUsuarioDestino.setEnabled(false);
-                txfSenhaDestino.setEnabled(false);
+                txtDirecaoDestino.setEnabled(false);
+                txtUsuarioDestino.setEnabled(false);
+                txtSenhaDestino.setEnabled(false);
 
                 btnSalvar.setEnabled(false);
-                btnExcluir.setEnabled(false);
 
             } catch (Exception ex) {
                 ex.printStackTrace();
@@ -283,10 +276,9 @@ public class TelaReplicacaoDirecaoView extends JFrame {
             }
         });
 
-        // Excluir
         btnExcluir.addActionListener(e -> {
             try {
-                if (txfId.getText().trim().isEmpty()) {
+                if (txtId.getText().trim().isEmpty()) {
                     JOptionPane.showMessageDialog(this, "Nenhum registro carregado para excluir.");
                     return;
                 }
@@ -296,35 +288,35 @@ public class TelaReplicacaoDirecaoView extends JFrame {
 
                 if (op != JOptionPane.YES_OPTION) return;
 
-                long id = Long.parseLong(txfId.getText().trim());
-                dao.delete(id);
+                long id = Long.parseLong(txtId.getText().trim());
+                daoDirecao.delete(id);
 
-                JOptionPane.showMessageDialog(this, "Direcao excluida.");
+                JOptionPane.showMessageDialog(this, "Excluído com sucesso.");
 
-                modoTela = ModoTela.NENHUM;
+                modo = ModoTela.NENHUM;
 
-                txfId.setText("");
+                txtId.setText("");
                 if (cbProcesso.getItemCount() > 0) cbProcesso.setSelectedIndex(0);
                 chkHabilitado.setSelected(false);
 
-                txfOrigem.setText("");
-                txfUsuarioOrigem.setText("");
-                txfSenhaOrigem.setText("");
+                txtDirecaoOrigem.setText("");
+                txtUsuarioOrigem.setText("");
+                txtSenhaOrigem.setText("");
 
-                txfDestino.setText("");
-                txfUsuarioDestino.setText("");
-                txfSenhaDestino.setText("");
+                txtDirecaoDestino.setText("");
+                txtUsuarioDestino.setText("");
+                txtSenhaDestino.setText("");
 
                 cbProcesso.setEnabled(false);
                 chkHabilitado.setEnabled(false);
 
-                txfOrigem.setEnabled(false);
-                txfUsuarioOrigem.setEnabled(false);
-                txfSenhaOrigem.setEnabled(false);
+                txtDirecaoOrigem.setEnabled(false);
+                txtUsuarioOrigem.setEnabled(false);
+                txtSenhaOrigem.setEnabled(false);
 
-                txfDestino.setEnabled(false);
-                txfUsuarioDestino.setEnabled(false);
-                txfSenhaDestino.setEnabled(false);
+                txtDirecaoDestino.setEnabled(false);
+                txtUsuarioDestino.setEnabled(false);
+                txtSenhaDestino.setEnabled(false);
 
                 btnSalvar.setEnabled(false);
                 btnExcluir.setEnabled(false);
@@ -335,27 +327,26 @@ public class TelaReplicacaoDirecaoView extends JFrame {
             }
         });
 
-        // Consultar
         btnBuscar.addActionListener(e -> {
             try {
-                ConsultaDirecaoDialog dlg = new ConsultaDirecaoDialog(this, dao);
+                ConsultaDirecaoDialog dlg = new ConsultaDirecaoDialog(this, daoDirecao);
                 dlg.setVisible(true);
 
                 TB_REPLICACAO_DIRECAO sel = dlg.getSelecionado();
                 if (sel == null) return;
 
-                modoTela = ModoTela.UPDATE;
+                modo = ModoTela.UPDATE;
 
-                txfId.setText(String.valueOf(sel.getId()));
+                txtId.setText(String.valueOf(sel.getId()));
                 chkHabilitado.setSelected(sel.isHabilitado());
 
-                txfOrigem.setText(sel.getDirecao_origem());
-                txfUsuarioOrigem.setText(sel.getUsuario_origem());
-                txfSenhaOrigem.setText(sel.getSenha_origem());
+                txtDirecaoOrigem.setText(sel.getDirecao_origem());
+                txtUsuarioOrigem.setText(sel.getUsuario_origem());
+                txtSenhaOrigem.setText(sel.getSenha_origem());
 
-                txfDestino.setText(sel.getDirecao_destino());
-                txfUsuarioDestino.setText(sel.getUsuario_destino());
-                txfSenhaDestino.setText(sel.getSenha_destino());
+                txtDirecaoDestino.setText(sel.getDirecao_destino());
+                txtUsuarioDestino.setText(sel.getUsuario_destino());
+                txtSenhaDestino.setText(sel.getSenha_destino());
 
                 // seleciona processo no combo pelo id
                 long pid = sel.getProcesso_id();
@@ -370,13 +361,13 @@ public class TelaReplicacaoDirecaoView extends JFrame {
                 cbProcesso.setEnabled(true);
                 chkHabilitado.setEnabled(true);
 
-                txfOrigem.setEnabled(true);
-                txfUsuarioOrigem.setEnabled(true);
-                txfSenhaOrigem.setEnabled(true);
+                txtDirecaoOrigem.setEnabled(true);
+                txtUsuarioOrigem.setEnabled(true);
+                txtSenhaOrigem.setEnabled(true);
 
-                txfDestino.setEnabled(true);
-                txfUsuarioDestino.setEnabled(true);
-                txfSenhaDestino.setEnabled(true);
+                txtDirecaoDestino.setEnabled(true);
+                txtUsuarioDestino.setEnabled(true);
+                txtSenhaDestino.setEnabled(true);
 
                 btnSalvar.setEnabled(true);
                 btnExcluir.setEnabled(true);
@@ -387,5 +378,4 @@ public class TelaReplicacaoDirecaoView extends JFrame {
             }
         });
     }
-
 }

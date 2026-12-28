@@ -77,7 +77,7 @@ public class ProcessoTabelaDAO {
     }
 
     public void insert(TB_REPLICACAO_PROCESSO_TABELA processo) throws SQLException {
-        pstInsert.setLong(1, processo.getId());
+        pstInsert.setLong(1, processo.getProcesso_id());
         pstInsert.setString(2, processo.getTabela_origem());
         pstInsert.setString(3, processo.getTabela_destino());
         pstInsert.setInt(4, processo.getOrdem());
@@ -87,7 +87,7 @@ public class ProcessoTabelaDAO {
     }
 
     public void update(TB_REPLICACAO_PROCESSO_TABELA processo) throws SQLException {
-        pstUpdate.setLong(1, processo.getId());
+        pstUpdate.setLong(1, processo.getProcesso_id());
         pstUpdate.setString(2, processo.getTabela_origem());
         pstUpdate.setString(3, processo.getTabela_destino());
         pstUpdate.setInt(4, processo.getOrdem());
