@@ -29,7 +29,7 @@ public class Main extends JFrame {
 
         JMenu menuSistema = new JMenu("Sistema");
 
-        JMenuItem itemExecutar = new JMenuItem("Executar Replicação");
+        JMenuItem itemExecutar = new JMenuItem("Executar Replicação - Iniciar Serviço");
         itemExecutar.addActionListener(e -> {
             // Lógica para executar a replicação
             new Thread(new Runnable() {
