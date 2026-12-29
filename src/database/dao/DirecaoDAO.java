@@ -13,7 +13,7 @@ public class DirecaoDAO {
     private Connection conn;
 
     private static final String SQL_SELECT_BY_PROCESSO_HABILITADO =
-            "SELECT * FROM TB_REPLICACAO_DIRECAO WHERE PROCESSO_ID = ? AND HABILITADO = ?";
+            "SELECT * FROM TB_REPLICACAO_DIRECAO WHERE PROCESSO_ID = ? AND HABILITADO = TRUE";
 
     private static final String SQL_SELECT_ALL =
             "SELECT * FROM TB_REPLICACAO_DIRECAO";
@@ -47,7 +47,7 @@ public class DirecaoDAO {
         this.pstDelete = conn.prepareStatement(SQL_DELETE);
     }
 
-    public ArrayList<TB_REPLICACAO_DIRECAO> selectByProHabilitado(long processoId) throws SQLException {
+    public ArrayList<TB_REPLICACAO_DIRECAO> selectByProcessoHabilitado(long processoId) throws SQLException {
         ArrayList<TB_REPLICACAO_DIRECAO> lista = new ArrayList<>();
         pstSelectByProcessoHabilitado.setLong(1, processoId);
         try(ResultSet rs = pstSelectByProcessoHabilitado.executeQuery()) {

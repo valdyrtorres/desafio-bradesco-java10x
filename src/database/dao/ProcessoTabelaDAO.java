@@ -48,7 +48,7 @@ public class ProcessoTabelaDAO {
         this.pstDelete = conn.prepareStatement(SQL_DELETE);
     }
 
-    public ArrayList<TB_REPLICACAO_PROCESSO_TABELA> selectByProHabilitado(long processoId) throws SQLException {
+    public ArrayList<TB_REPLICACAO_PROCESSO_TABELA> selectByProcessoHabilitado(long processoId) throws SQLException {
         ArrayList<TB_REPLICACAO_PROCESSO_TABELA> lista = new ArrayList<>();
         pstSelectByProcessoHabilitado.setLong(1, processoId);
         try(ResultSet rs = pstSelectByProcessoHabilitado.executeQuery()) {

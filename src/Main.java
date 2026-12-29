@@ -1,4 +1,5 @@
 import database.model.TB_REPLICACAO_PROCESSO;
+import service.ReplicacaoExecutar;
 import view.TelaReplicacaoDirecaoView;
 import view.TelaReplicacaoProcessoTabelaView;
 import view.TelaReplicacaoProcessoView;
@@ -31,6 +32,20 @@ public class Main extends JFrame {
         JMenuItem itemExecutar = new JMenuItem("Executar Replicação");
         itemExecutar.addActionListener(e -> {
             // Lógica para executar a replicação
+            new Thread(new Runnable() {
+                @Override
+                public void run() {
+                    while(!Thread.currentThread().isInterrupted()) {
+                        // Lógica de execução da replicação
+                        new ReplicacaoExecutar(conn);
+                        try {
+                            Thread.sleep(60000); // Aguardar 60 segundos antes da próxima execução
+                        } catch (InterruptedException ex) {
+                            throw new RuntimeException(ex);
+                        }
+                    }
+                }
+            }).start();
         });
         menuSistema.add(itemExecutar);
 
